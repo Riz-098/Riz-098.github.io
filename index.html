@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мой сайт</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 30px; }
+    img { width: 400px; height: 250px; object-fit: cover; border-radius: 10px; }
+    button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Галерея на JavaScript</h1>
+  <img id="gallery" src="https://picsum.photos/id/10/400/250" alt="Фото"><br>
+  <button onclick="prevImg()">Назад</button>
+  <button onclick="nextImg()">Вперёд</button>
+
+  <script>
+    const images = [
+      "https://picsum.photos/id/10/400/250",
+      "https://picsum.photos/id/20/400/250",
+      "https://picsum.photos/id/30/400/250"
+    ];
+    let index = 0;
+    function nextImg() {
+      index = (index + 1) % images.length;
+      document.getElementById("gallery").src = images[index];
+    }
+    function prevImg() {
+      index = (index - 1 + images.length) % images.length;
+      document.getElementById("gallery").src = images[index];
+    }
+  </script>
+</body>
+</html>
