@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Firebase Realtime</title>
+</head>
+<body>
+  <h2>Регистрация (Firebase Realtime)</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="text" id="password" placeholder="Password">
+  <input type="button" value="Регистрация" onclick="registerUser()">
+
+  <h3>Список пользователей (обновляется сам):</h3>
+  <ul id="users-list"></ul>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="firebase_realtime.js"></script>
+</body>
+</html>
