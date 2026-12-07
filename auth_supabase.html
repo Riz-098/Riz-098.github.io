@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Supabase — Авторизация, роли и таблица</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 0 15px; }
+    .box { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+    input, select, button { padding: 8px; margin: 4px 2px; }
+    button { cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Supabase: Авторизация и управление таблицей</h1>
+
+  <!-- Блок входа -->
+  <div id="auth-box" class="box">
+    <h3>Вход / Регистрация</h3>
+    <input type="email" id="auth-email" placeholder="Email">
+    <input type="password" id="auth-password" placeholder="Пароль (от 6 символов)">
+    <select id="auth-role">
+      <option value="user">Роль: Пользователь (user)</option>
+      <option value="admin">Роль: Администратор (admin)</option>
+    </select><br>
+    <button onclick="signInEmail()">Войти по Email</button>
+    <button onclick="signUpEmail()">Зарегистрироваться</button>
+    <button onclick="signInGitHub()">Войти через GitHub</button>
+  </div>
+
+  <!-- Блок текущего пользователя -->
+  <div id="user-box" class="box hidden">
+    <p>Вы вошли как: <strong id="current-user"></strong> | Роль: <strong id="current-role"></strong></p>
+    <button onclick="signOut()">Выйти</button>
+  </div>
+
+  <!-- Блок работы с таблицей -->
+  <div id="app-box" class="box hidden">
+    <h3>Добавить запись в таблицу users</h3>
+    <input type="text" id="new-username" placeholder="Логин">
+    <input type="text" id="new-password" placeholder="Пароль">
+    <select id="new-role">
+      <option value="user">user</option>
+      <option value="admin">admin</option>
+    </select>
+    <button onclick="addRecord()">Добавить</button>
+
+    <h3>Таблица пользователей</h3>
+    <button onclick="sortData('username')">Сортировать по логину</button>
+    <button onclick="sortData('role')">Сортировать по роли</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Логин</th>
+          <th>Пароль</th>
+          <th>Роль</th>
+          <th>Действие</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth_supabase.js"></script>
+</body>
+</html>
