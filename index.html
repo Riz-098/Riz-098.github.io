@@ -1,35 +1,414 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Мой сайт</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riz Mobile Lab — Веб и мобильная разработка</title>
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; padding: 30px; }
-    img { width: 400px; height: 250px; object-fit: cover; border-radius: 10px; }
-    button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; }
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-hover: #1a2338;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --green: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #18223d 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 32px 20px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .counter {
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Gallery */
+    .gallery-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #070a12;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.28s ease, transform 0.35s ease;
+    }
+
+    .gallery-stage img.fading {
+      opacity: 0.25;
+      transform: scale(1.015);
+    }
+
+    .caption-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 20px 14px;
+      background: linear-gradient(transparent, rgba(7, 10, 18, 0.88));
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .gallery-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    button:hover {
+      background: #24314f;
+      border-color: rgba(129, 140, 248, 0.5);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .dot-btn.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Project Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .info-box h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .info-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .info-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #a5b4fc;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .link-btn:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
-  <h1>Галерея на JavaScript</h1>
-  <img id="gallery" src="https://picsum.photos/id/10/400/250" alt="Фото"><br>
-  <button onclick="prevImg()">Назад</button>
-  <button onclick="nextImg()">Вперёд</button>
+  <div class="container">
+    <header>
+      <div class="badge"><span class="dot"></span> GitHub Pages · Live</div>
+      <h1>Riz Mobile Lab</h1>
+      <p class="subtitle">
+        Учебный проект полного цикла: веб-интерфейс, облачные сервисы, мобильное приложение на Flutter,
+        мониторинг ошибок и CI/CD-сборка для RuStore.
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Галерея на JavaScript</h2>
+        <span class="counter" id="counter">1 / 4</span>
+      </div>
+
+      <div class="gallery-stage">
+        <img id="slideImage" src="" alt="Изображение галереи" />
+        <div class="caption-bar" id="slideCaption"></div>
+      </div>
+
+      <div class="gallery-controls">
+        <div class="dots" id="dots"></div>
+        <div class="btn-group">
+          <button type="button" id="prevBtn">← Назад</button>
+          <button type="button" class="primary" id="nextBtn">Вперёд →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Компоненты проекта</h2>
+      </div>
+
+      <div class="grid">
+        <div class="info-box">
+          <div>
+            <h3>Flutter-приложение</h3>
+            <p>Кроссплатформенный клиент с управлением списком задач и пакетом <code>ru.riz098.flutterapp</code>.</p>
+          </div>
+          <a class="link-btn" href="https://github.com/Riz-098/flutter_app" target="_blank" rel="noopener">
+            Открыть репозиторий →
+          </a>
+        </div>
+
+        <div class="info-box">
+          <div>
+            <h3>CI/CD в GitHub Actions</h3>
+            <p>Автоматическая сборка релизного <code>app-release.apk</code> при каждом коммите в ветку <code>main</code>.</p>
+          </div>
+          <a class="link-btn" href="https://github.com/Riz-098/flutter_app/actions" target="_blank" rel="noopener">
+            Смотреть сборки →
+          </a>
+        </div>
+
+        <div class="info-box">
+          <div>
+            <h3>Мониторинг и дистрибуция</h3>
+            <p>Трекинг исключений через <code>GlitchTip</code> (<code>sentry_flutter</code>), публикация версии в <code>RuStore</code> и интеграция с Supabase / Firebase.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Riz-098 · GitHub Pages · 2026
+    </footer>
+  </div>
 
   <script>
-    const images = [
-      "https://picsum.photos/id/10/400/250",
-      "https://picsum.photos/id/20/400/250",
-      "https://picsum.photos/id/30/400/250"
+    const slides = [
+      {
+        src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+        caption: "Веб-разработка и публикация на GitHub Pages"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+        caption: "Мобильное приложение на Flutter (ru.riz098.flutterapp)"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+        caption: "Мониторинг ошибок GlitchTip и автосборка в GitHub Actions"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+        caption: "Облачные сервисы Supabase, Firebase и релиз в RuStore"
+      }
     ];
-    let index = 0;
-    function nextImg() {
-      index = (index + 1) % images.length;
-      document.getElementById("gallery").src = images[index];
+
+    let currentIndex = 0;
+    const imgEl = document.getElementById("slideImage");
+    const captionEl = document.getElementById("slideCaption");
+    const counterEl = document.getElementById("counter");
+    const dotsEl = document.getElementById("dots");
+
+    function renderDots() {
+      dotsEl.innerHTML = "";
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot-btn" + (idx === currentIndex ? " active" : "");
+        dot.setAttribute("aria-label", `Слайд ${idx + 1}`);
+        dot.addEventListener("click", () => goToSlide(idx));
+        dotsEl.appendChild(dot);
+      });
     }
-    function prevImg() {
-      index = (index - 1 + images.length) % images.length;
-      document.getElementById("gallery").src = images[index];
+
+    function goToSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      imgEl.classList.add("fading");
+      setTimeout(() => {
+        imgEl.src = slides[currentIndex].src;
+        captionEl.textContent = slides[currentIndex].caption;
+        counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+        renderDots();
+        imgEl.classList.remove("fading");
+      }, 140);
     }
+
+    document.getElementById("prevBtn").addEventListener("click", () => goToSlide(currentIndex - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => goToSlide(currentIndex + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goToSlide(currentIndex - 1);
+      if (e.key === "ArrowRight") goToSlide(currentIndex + 1);
+    });
+
+    // Initial render
+    imgEl.src = slides[0].src;
+    captionEl.textContent = slides[0].caption;
+    counterEl.textContent = `1 / ${slides.length}`;
+    renderDots();
   </script>
 </body>
 </html>
